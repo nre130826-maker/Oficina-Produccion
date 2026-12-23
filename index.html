@@ -219,6 +219,7 @@
 <div id="pista" class="pista">📱 Bodega 3D</div>
 <div id="pista2" class="pista">📋 Órdenes</div>
 <div id="pista3" class="pista">💻 Essential</div>
+<div id="pista4" class="pista">📅 Calendario</div>
 
 <section id="visor" aria-label="Visor">
   <div class="vs-cab">
@@ -273,6 +274,8 @@
   const BODEGA_3D = "https://nre130826-maker.github.io/bodega-peim/";
   // Tabla de registro (portapapeles) del escritorio: órdenes de producción
   const ORDENES = "https://nre130826-maker.github.io/osu-ordenes-produccion/";
+  // Calendario de la pared: calendario comercial
+  const CALENDARIO = "https://nre130826-maker.github.io/osu-calendario-comercial/";
   // Computador del escritorio: plataforma Essential (AppSheet)
   const ESSENTIAL = "https://www.appsheet.com/start/4bed9407-c3b1-49dd-9dc4-788e696ba590?platform=desktop#appName=ESSENTIALOSU-393998205&vss=H4sIAAAAAAAAA6XOsQ7CIBQF0F8xd-YLWI2DMdWh6iIOWF4TYgumULUh_LuvauOsjlxy7rsJV0u3MurqDHlIn9eKBkgkhe1wIQWpMPcudr5REApr3b7Cglw_25Q7hYx8FJOPFCDTd1z-d13AGnLR1pa6sWuU3PF2_D0qDiaDLND2UZ8aeg5mkzNnta_6QGbPU36YEJZucb9oZwpvuLLWTaD8ANIZzxJlAQAA&view=Menu%20OSU";
   // ==========================================================
@@ -385,6 +388,7 @@
     ordenes: { titulo: "📋 Órdenes de producción", url: ORDENES, vivo: false, linea: "ORDENES" },
     // aparte: true → se abre en su propia ventana (AppSheet no deja mostrarse dentro de otra página)
     essential: { titulo: "💻 Essential", url: ESSENTIAL, vivo: false, linea: "ESSENTIAL", aparte: true },
+    calendario: { titulo: "📅 Calendario comercial", url: CALENDARIO, vivo: false, linea: "CALENDARIO" },
   };
   let visorAbierto = false;
   function abrirAparte(cual) {
@@ -731,9 +735,9 @@
       g.globalAlpha = .9; g.font = `bold ${Math.round(w * .05)}px system-ui, sans-serif`; g.fillText(lema, w / 2, h * .9); g.globalAlpha = 1;
     });
     const CARTELES = [
-      { pos: [-1.6, 1.55, -4.155], rot: 0, w: .5, h: .66, tex: cartel(400, 528, ["#2f74d6", "#1c3a6e", "#a0b8dc", "#5b8fd0"], "Producción y pedidos en un solo lugar") },
-      { pos: [-.85, 1.55, -4.155], rot: 0, w: .5, h: .66, tex: cartel(400, 528, ["#40a874", "#1b4332", "#b7e4c7", "#2d7a55"], "Órdenes al día, sin papeles") },
-      { pos: [-.1, 1.55, -4.155], rot: 0, w: .5, h: .66, tex: cartel(400, 528, ["#f08a3c", "#b24a1e", "#f7cfae", "#e9a066"], "Tu ERP de producción") },
+      { pos: [-1.43, 1.55, -4.155], rot: 0, w: .5, h: .66, tex: cartel(400, 528, ["#2f74d6", "#1c3a6e", "#a0b8dc", "#5b8fd0"], "Producción y pedidos en un solo lugar") },
+      { pos: [-.7, 1.55, -4.155], rot: 0, w: .5, h: .66, tex: cartel(400, 528, ["#40a874", "#1b4332", "#b7e4c7", "#2d7a55"], "Órdenes al día, sin papeles") },
+      { pos: [.05, 1.55, -4.155], rot: 0, w: .5, h: .66, tex: cartel(400, 528, ["#f08a3c", "#b24a1e", "#f7cfae", "#e9a066"], "Tu ERP de producción") },
       { pos: [-2.995, 1.6, -3.05], rot: Math.PI / 2, w: .55, h: .74, tex: cartel(400, 538, ["#4f8f9c", "#24414f", "#c3dde0", "#7fb0b8"], "Del pedido a la entrega") },
     ];
     CARTELES.forEach(({ pos, rot, w, h, tex }) => {
@@ -742,6 +746,38 @@
       malla(new THREE.PlaneGeometry(w + .07, h + .07), mat("#fbfaf6", .9), [0, 0, -.003], cuadro, { sombra: false });
       malla(new THREE.PlaneGeometry(w, h), mat("#e2e2e2", .85, { map: tex, envMapIntensity: .3 }), [0, 0, 0], cuadro, { sombra: false });
     });
+
+    // Calendario comercial en la pared (muestra el mes actual)
+    const pintarCalendario = (g, w, h) => {
+      const hoy = new Date(), anio = hoy.getFullYear(), mes = hoy.getMonth();
+      const MESES = ["ENERO", "FEBRERO", "MARZO", "ABRIL", "MAYO", "JUNIO", "JULIO", "AGOSTO", "SEPTIEMBRE", "OCTUBRE", "NOVIEMBRE", "DICIEMBRE"];
+      g.fillStyle = "#fdfcf9"; g.fillRect(0, 0, w, h);
+      g.fillStyle = "#1f3d6e"; g.fillRect(0, 0, w, h * .26);
+      g.textAlign = "center"; g.fillStyle = "#fff";
+      g.font = `800 ${Math.round(w * .085)}px system-ui, sans-serif`; g.fillText("CALENDARIO", w / 2, h * .1);
+      g.fillText("COMERCIAL", w / 2, h * .19);
+      g.fillStyle = "#e5484d"; g.font = `bold ${Math.round(w * .06)}px system-ui, sans-serif`; g.fillText(`${MESES[mes]} ${anio}`, w / 2, h * .32);
+      const dias = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"], x0 = w * .07, cw = (w * .86) / 7, y0 = h * .39, ch = h * .085;
+      g.font = `bold ${Math.round(w * .036)}px system-ui, sans-serif`;
+      dias.forEach((d, i) => { g.fillStyle = i === 6 ? "#e5484d" : "#3a4150"; g.fillText(d, x0 + cw * (i + .5), y0); });
+      const primero = (new Date(anio, mes, 1).getDay() + 6) % 7, total = new Date(anio, mes + 1, 0).getDate();
+      g.font = `${Math.round(w * .045)}px system-ui, sans-serif`;
+      for (let d = 1; d <= total; d++) {
+        const k = primero + d - 1, col = k % 7, fila = Math.floor(k / 7), cx = x0 + cw * (col + .5), cy = y0 + ch * (fila + .75);
+        g.strokeStyle = "#d9dde5"; g.lineWidth = 1.5; g.strokeRect(x0 + cw * col + 2, cy - ch * .62, cw - 4, ch - 4);
+        if (d === hoy.getDate()) { g.fillStyle = "#e9c46a"; g.fillRect(x0 + cw * col + 3, cy - ch * .6, cw - 6, ch - 6); }
+        g.fillStyle = col === 6 ? "#e5484d" : "#222"; g.fillText(String(d), cx, cy);
+      }
+      g.fillStyle = "#2f74d6"; g.font = `bold ${Math.round(w * .042)}px system-ui, sans-serif`; g.fillText("Toca para abrir", w / 2, h * .97);
+    };
+    const calendario = new THREE.Group(); calendario.position.set(-2.1, 1.8, -4.165); calendario.scale.setScalar(1.08); scene.add(calendario);
+    malla(caja(.5, .62, .012, .004), mat("#c9c3b8", .8), [0, 0, -.004], calendario);
+    malla(new THREE.PlaneGeometry(.48, .6), mat("#fff", .7, { map: textura(400, 500, pintarCalendario), envMapIntensity: .3 }), [0, -.005, .0035], calendario, { sombra: false });
+    const espiral = mat("#8a8f99", .3, { metalness: .8 });
+    for (let i = 0; i < 14; i++) malla(new THREE.TorusGeometry(.009, .0022, 6, 12), espiral, [-.2 + i * .0308, .3, .006], calendario, { sombra: false });
+    malla(esfera(.008, 10, 8), espiral, [0, .36, .002], calendario, { sombra: false });
+    cilindroEntre([0, .36, 0], [-.06, .3, .004], .0015, espiral, calendario);
+    cilindroEntre([0, .36, 0], [.06, .3, .004], .0015, espiral, calendario);
 
     // Reloj
     const relojG = new THREE.Group(); relojG.position.set(-.35, 2.2, -4.17); scene.add(relojG);
@@ -931,6 +967,7 @@
       bodega:  { obj: tablet, vista: new THREE.Vector3(.32, 1.12, .64), mira: new THREE.Vector3(.28, .86, .16) },
       ordenes: { obj: tabla, vista: new THREE.Vector3(-.51, 1.3, .66), mira: new THREE.Vector3(-.54, .79, .3) },
       essential: { obj: portatil, vista: new THREE.Vector3(-.13, 1.0, .78), mira: new THREE.Vector3(-.13, .9, .2) },
+      calendario: { obj: calendario, vista: new THREE.Vector3(-2.0, 1.8, -3.15), mira: new THREE.Vector3(-2.1, 1.8, -4.165) },
     };
 
     // Tocar la tablet
@@ -1214,7 +1251,7 @@
       if (!(visorAbierto && zoom > .97)) renderer.render(scene, camera);
 
       // Pista sobre la tablet
-      [["pista", .28, .99, .2], ["pista2", -.54, .86, .34], ["pista3", -.13, 1.06, .2]].forEach(([id, x, y, z]) => {
+      [["pista", .28, .99, .2], ["pista2", -.54, .86, .34], ["pista3", -.13, 1.06, .2], ["pista4", -2.1, 2.25, -4.165]].forEach(([id, x, y, z]) => {
         const pista = $(id);
         if (estado === "libre" && !visorAbierto && zoom < .05) {
           tmp.set(x, y, z).project(camera);
