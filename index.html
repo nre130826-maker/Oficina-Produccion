@@ -1448,7 +1448,7 @@
       if (!(visorAbierto && zoom > .97)) renderer.render(scene, camera);
 
       // Pista sobre la tablet
-      [["pista", .29, .99, .2], ["pista2", -.72, .83, .3], ["pista5", -.44, .99, .31], ["pista3", -.1, 1.08, .2], ["pista4", -2.1, 2.25, -4.165]].forEach(([id, x, y, z]) => {
+      [["pista", .29, .99, .2], ["pista2", -.72, vertical ? .79 : .83, .3], ["pista5", -.44, vertical ? .94 : .84, .31], ["pista3", -.1, 1.08, .2], ["pista4", -2.1, 2.25, -4.165]].forEach(([id, x, y, z]) => {
         const pista = $(id);
         if (estado === "libre" && !visorAbierto && zoom < .05) {
           tmp.set(x, y, z).project(camera);
