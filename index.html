@@ -172,6 +172,7 @@
     #interfono.oculto { transform: translateY(30px); }
     #pantalla { left: 8px; right: 8px; top: auto; bottom: max(8px, env(safe-area-inset-bottom)); width: auto; height: 60dvh; transform: translateY(115%); }
     #pantalla.ver { transform: none; }
+    .pista { font-size: 10px; padding: 4px 8px; }
   }
 </style>
 <script type="importmap">
@@ -1448,7 +1449,7 @@
       if (!(visorAbierto && zoom > .97)) renderer.render(scene, camera);
 
       // Pista sobre la tablet
-      [["pista", .29, .99, .2], ["pista2", -.72, vertical ? .79 : .83, .3], ["pista5", -.44, vertical ? .94 : .84, .31], ["pista3", -.1, 1.08, .2], ["pista4", -2.1, 2.25, -4.165]].forEach(([id, x, y, z]) => {
+      [["pista", .29, .99, .2], ["pista2", -.72, vertical ? .8 : .83, .3], ["pista5", -.44, vertical ? .9 : .84, .31], ["pista3", -.1, 1.08, .2], ["pista4", -2.1, 2.25, -4.165]].forEach(([id, x, y, z]) => {
         const pista = $(id);
         if (estado === "libre" && !visorAbierto && zoom < .05) {
           tmp.set(x, y, z).project(camera);
