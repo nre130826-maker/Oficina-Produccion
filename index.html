@@ -156,6 +156,7 @@
   }
   .pista.p-prod { background: rgba(31,58,104,.92); border: 1px solid #6f9be0; }
   .pista.p-compra { background: rgba(176,92,20,.92); border: 1px solid #f5b26b; }
+  .pista.p-taller { background: rgba(178,132,0,.92); border: 1px solid #f2c230; }
   .pista.ver { opacity: 1; animation: flota 1.6s ease-in-out infinite; }
   @keyframes flota { 50% { margin-top: -6px; } }
 
@@ -222,6 +223,7 @@
 <div id="pista" class="pista">📱 Bodega 3D</div>
 <div id="pista2" class="pista p-prod">📋 Órdenes de producción</div>
 <div id="pista5" class="pista p-compra">🛒 Órdenes de compra</div>
+<div id="pista6" class="pista p-taller">🏭 Taller</div>
 <div id="pista3" class="pista">💻 Essential</div>
 <div id="pista4" class="pista">📅 Calendario</div>
 
@@ -280,6 +282,8 @@
   const ORDENES = "https://nre130826-maker.github.io/osu-ordenes-produccion/";
   // Segunda tabla: programación de órdenes de compra
   const COMPRAS = "https://nre130826-maker.github.io/osu-programacion-compras/";
+  // La ventana a la planta abre el taller
+  const TALLER = "https://nre130826-maker.github.io/osu-taller/";
   // Calendario de la pared: calendario comercial
   const CALENDARIO = "https://nre130826-maker.github.io/osu-calendario-comercial/";
   // Computador del escritorio: plataforma Essential (AppSheet)
@@ -393,6 +397,7 @@
     bodega:  { titulo: "📦 Bodega 3D", url: BODEGA_3D, vivo: true, linea: "BODEGA_3D" },
     ordenes: { titulo: "📋 Órdenes de producción", url: ORDENES, vivo: false, linea: "ORDENES" },
     compras: { titulo: "🛒 Programación de órdenes de compra", url: COMPRAS, vivo: false, linea: "COMPRAS" },
+    taller: { titulo: "🏭 Taller", url: TALLER, vivo: false, linea: "TALLER" },
     // aparte: true → se abre en su propia ventana (AppSheet no deja mostrarse dentro de otra página)
     essential: { titulo: "💻 Essential", url: ESSENTIAL, vivo: false, linea: "ESSENTIAL", aparte: true },
     calendario: { titulo: "📅 Calendario comercial", url: CALENDARIO, vivo: false, linea: "CALENDARIO" },
@@ -1162,6 +1167,7 @@
     const VISTAS = {
       bodega:  { obj: tablet, vista: new THREE.Vector3(.33, 1.12, .64), mira: new THREE.Vector3(.29, .86, .16) },
       ordenes: { obj: tabla, vista: new THREE.Vector3(-.67, 1.25, .64), mira: new THREE.Vector3(-.69, .79, .27) },
+      taller: { obj: vidrio, vista: new THREE.Vector3(1.32, 1.5, -2.7), mira: new THREE.Vector3(1.32, 1.45, -4.3) },
       compras: { obj: tablaCompra, vista: new THREE.Vector3(-.43, 1.25, .65), mira: new THREE.Vector3(-.44, .79, .28) },
       essential: { obj: portatil, vista: new THREE.Vector3(-.1, 1.0, .78), mira: new THREE.Vector3(-.1, .9, .2) },
       calendario: { obj: calendario, vista: new THREE.Vector3(-2.0, 1.8, -3.15), mira: new THREE.Vector3(-2.1, 1.8, -4.165) },
@@ -1449,7 +1455,7 @@
       if (!(visorAbierto && zoom > .97)) renderer.render(scene, camera);
 
       // Pista sobre la tablet
-      [["pista", .29, .99, .2], ["pista2", -.72, vertical ? .8 : .83, .3], ["pista5", -.44, vertical ? .9 : .84, .31], ["pista3", -.1, 1.08, .2], ["pista4", -2.1, 2.25, -4.165]].forEach(([id, x, y, z]) => {
+      [["pista", .29, .99, .2], ["pista2", -.72, vertical ? .8 : .83, .3], ["pista5", -.44, vertical ? .9 : .84, .31], ["pista6", (VX0 + VX1) / 2 - (vertical ? .25 : .2), VY1 + .12, -4.2], ["pista3", -.1, 1.08, .2], ["pista4", -2.1, 2.25, -4.165]].forEach(([id, x, y, z]) => {
         const pista = $(id);
         if (estado === "libre" && !visorAbierto && zoom < .05) {
           tmp.set(x, y, z).project(camera);
